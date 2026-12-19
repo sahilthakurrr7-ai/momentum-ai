@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1010" />
+  <meta name="description" content="Momentum AI — a simple fitness, nutrition and habit tracker." />
+  <title>Momentum AI — Build your momentum</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="Momentum AI home"><span class="brand-mark">M<span>↗</span></span><span>MOMENTUM <em>AI</em></span></a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav>
+        <a class="nav-link active" href="#overview"><span>◫</span> Overview</a>
+        <a class="nav-link" href="#nutrition"><span>◉</span> Nutrition</a>
+        <a class="nav-link" href="#workouts"><span>↗</span> Workouts</a>
+        <a class="nav-link" href="#habits"><span>✓</span> Habits</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="mini-avatar">S</div><div><strong>Your space</strong><small>Personal dashboard</small></div></div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><div><div class="eyebrow">YOUR DAILY CHECK-IN</div><h1>Build your momentum<span>.</span></h1></div><div class="date-pill" id="todayLabel"></div></header>
+      <section class="welcome-card">
+        <div><div class="eyebrow green">SMALL STEPS. REAL CHANGE.</div><h2>Consistency beats<br/>intensity.</h2><p>Show up today. Your future self is built one decision at a time.</p><a class="text-link" href="#habits">Review today's habits <span>→</span></a></div>
+        <div class="welcome-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="big-m">M<span>↗</span></div><div class="art-caption">MOVE WITH<br/><b>PURPOSE</b></div></div>
+      </section>
+      <section class="section-heading"><div><div class="eyebrow">AT A GLANCE</div><h2>Today's overview</h2></div><span class="live-dot">LOCAL TRACKING</span></section>
+      <section class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Calories eaten</span><span class="stat-icon">◒</span></div><div class="stat-value"><strong id="caloriesValue">0</strong><small>kcal</small></div><div class="progress-track"><div class="progress-fill" id="calorieBar"></div></div><div class="stat-foot"><span id="calorieRemaining">2,000 kcal remaining</span><span>Goal: 2,000</span></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Protein</span><span class="stat-icon">◆</span></div><div class="stat-value"><strong id="proteinValue">0</strong><small>g</small></div><div class="progress-track"><div class="progress-fill protein-fill" id="proteinBar"></div></div><div class="stat-foot"><span id="proteinRemaining">120 g to goal</span><span>Goal: 120 g</span></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Water</span><span class="stat-icon">◌</span></div><div class="stat-value"><strong id="waterValue">0</strong><small>/ 8 glasses</small></div><div class="water-actions"><button id="addWater" class="small-button">+ Add glass</button><button id="removeWater" class="quiet-button" aria-label="Remove a glass">−</button></div></article>
+      </section>
+      <div class="content-grid">
+        <section class="panel" id="nutrition"><div class="panel-heading"><div><div class="eyebrow">FUEL YOUR BODY</div><h2>Nutrition log</h2></div><span class="panel-symbol">◉</span></div>
+          <form id="foodForm" class="entry-form"><label>Food or meal<input id="foodName" type="text" placeholder="e.g. 2 boiled eggs" maxlength="60" required /></label><div class="form-row"><label>Calories<input id="foodCalories" type="number" min="0" max="5000" placeholder="140" required /></label><label>Protein (g)<input id="foodProtein" type="number" min="0" max="400" placeholder="12" required /></label></div><button class="primary-button" type="submit">Add to nutrition log <span>＋</span></button></form>
+          <div class="list-heading"><strong>Today's food</strong><span id="foodCount">0 entries</span></div><ul class="food-list" id="foodList"><li class="empty-state">Your food entries will appear here.</li></ul>
+        </section>
+        <section class="panel" id="habits"><div class="panel-heading"><div><div class="eyebrow">STACK GOOD DAYS</div><h2>Daily habits</h2></div><span class="panel-symbol">✓</span></div><p class="panel-copy">Tick each habit when you've completed it.</p><div class="habit-list" id="habitList">
+          <label class="habit-item"><input type="checkbox" data-habit="movement"/><span class="habit-check"></span><span><b>Move your body</b><small>Complete a workout or walk</small></span><span class="habit-emoji">↗</span></label>
+          <label class="habit-item"><input type="checkbox" data-habit="protein"/><span class="habit-check"></span><span><b>Prioritise protein</b><small>Include protein in your meals</small></span><span class="habit-emoji">◆</span></label>
+          <label class="habit-item"><input type="checkbox" data-habit="water"/><span class="habit-check"></span><span><b>Stay hydrated</b><small>Work towards 8 glasses</small></span><span class="habit-emoji">◌</span></label>
+          <label class="habit-item"><input type="checkbox" data-habit="sleep"/><span class="habit-check"></span><span><b>Protect your sleep</b><small>Make time to wind down</small></span><span class="habit-emoji">☾</span></label>
+        </div><div class="habit-summary"><div><strong id="habitDone">0/4</strong><span> habits completed</span></div><div class="habit-track"><div id="habitBar"></div></div></div></section>
+      </div>
+      <section class="panel workout-panel" id="workouts"><div class="panel-heading"><div><div class="eyebrow">TRAIN WITH INTENTION</div><h2>Workout plan</h2></div><span class="panel-symbol">↗</span></div><div class="workout-grid"><article class="workout-card"><span class="workout-tag">STRENGTH</span><h3>Upper body</h3><p>Push · Pull · Core</p><div class="workout-meta">40–50 min <span>•</span> Moderate</div></article><article class="workout-card"><span class="workout-tag">STRENGTH</span><h3>Lower body</h3><p>Squat · Hinge · Calves</p><div class="workout-meta">40–50 min <span>•</span> Moderate</div></article><article class="workout-card"><span class="workout-tag">RECOVERY</span><h3>Active recovery</h3><p>Walk · Mobility · Stretch</p><div class="workout-meta">20–30 min <span>•</span> Easy</div></article></div><p class="disclaimer">Starter examples only. Adjust exercises, loads and nutrition targets to your ability and needs.</p></section>
+      <footer>Momentum AI <span>·</span> Your progress stays in this browser <span>·</span> <a href="https://github.com" target="_blank" rel="noreferrer">Built for the open web</a></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
